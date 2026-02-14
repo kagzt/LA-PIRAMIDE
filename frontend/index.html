@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Formulario para agregar un usuario -->
+    <form id="userForm">
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario" required placeholder="Escribe el usuario">
+
+        <label for="correoelectronico">Correo electrónico:</label>
+        <input type="email" id="correoelectronico" name="correoelectronico" required placeholder="ejemplo@gmail.com">
+
+        <label for="pass">Contraseña:</label>
+        <input type="password" id="pass" name="pass" required placeholder="Contraseña">
+
+        <button type="submit">Registrarse</button> 
+    </form>
+
+    <!-- Mensaje de respuesta --> 
+    <p id="responseMessage"></p>
+
+    <script>
+        // Agregar evento de envío del formulario
+        document.getElementById('userForm').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Evita que el formulario se recargue
+
+            const usuario = document.getElementById('usuario').value; // Obtén el valor del campo "usuario"
+            const correoelectronico = document.getElementById('correoelectronico').value; // Obtén el valor del campo "correoelectronico"
+            const pass = document.getElementById('pass').value; // Obtén el valor del campo "pass"
+
+            if (!usuario || !correoelectronico || !pass) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+
+            // Enviar el usuario al backend
+            try {
+                const response = await fetch('http://localhost:3000/api/usuarios', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json', // Indicamos que estamos enviando JSON
+                    },
+                    body: JSON.stringify({ usuario, correoelectronico, pass }) // Enviamos los datos como JSON
+                });
+
+                if (response.ok) {
+                    // Redirigir a otra página después del registro exitoso
+                    window.location.href = 'spot/spot.html';
+                } else {
+                    const errorData = await response.json();
+                    document.getElementById('responseMessage').innerText =
+                        errorData.message || 'Error al registrar usuario';
+                }
+            } catch (error) {
+                // Manejar errores de conexión
+                document.getElementById('responseMessage').innerText = 'Error de conexión';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+/* Estilos generales */
+body {
+    
+    background-size: cover; /* Ajusta el tamaño de la imagen para cubrir el área del cuerpo */
+    margin: 0px;
+    padding: 0px;
+    background: #111;
+
+    
+  }
+  
+  h1 {
+      font-size: 24px;
+      margin: 10px 0 0 0;
+      font-weight: lighter;
+      text-transform: uppercase;
+      color: #eeeeee;
+  }
+  
+
+  /* Estilos de la pirámide */
+  .piramide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+  }
+  
+
+  .nivel {
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 2s, transform 2s;
+}
+
+.nivel.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+  .avatar {
+      width: 80px;
+      height: 80px;
+      border: 2px solid white;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
+      transform: translateY(0px);
+      animation: float 6s ease-in-out infinite; /* Aplicamos la animación a todos los elementos con clase .avatar */
+  }
+  
+  .avatar img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover; /* Ajusta la imagen manteniendo su relación de aspecto */
+  }
+  
+
+
+  .piramide p {
+      margin: 5px 0;
+      color: white;
+      font-size: 16px;
+      animation: float 5.5s ease-in-out infinite; /* Aplicamos la animación a todos los elementos con clase piramide p */
+  }
+  
+
+
+
+  
+
+
+  
+
+  .banner {
+    position: relative;
+    width: 100px; /* Ajusta el tamaño del banner según sea necesario */
+    height: 100px; /* Ajusta el tamaño del banner según sea necesario */
+}
+
+canvas {
+    width: 1820%;
+    height: 250%;
+    border: 0px solid #000;
+}
+  
+  
+  /* Animación para flotar hacia abajo */
+  @keyframes float-down {
+      0% {
+          transform: translateY(0); /* Posición original */
+      }
+      50% {
+          transform: translateY(30px); /* Desplazamiento hacia abajo */
+      }
+      100% {
+          transform: translateY(0); /* Volver a la posición original */
+      }
+  }
+
+  
+  
+  /* Animación para flotar hacia la izquierda */
+  @keyframes float-left {
+      0% {
+          transform: translateX(0); /* Posición original */
+      }
+      50% {
+          transform: translateX(-30px); /* Desplazamiento hacia la izquierda */
+      }
+      100% {
+          transform: translateX(0); /* Volver a la posición original */
+      }
+  }
+
+  
+  
+  /* Animación para flotar hacia la derecha */
+  @keyframes float-right {
+      0% {
+          transform: translateX(0); /* Posición original */
+      }
+      50% {
+          transform: translateX(30px); /* Desplazamiento hacia la derecha */
+      }
+      100% {
+          transform: translateX(0); /* Volver a la posición original */
+      }
+  }
+
+  
+  
+  /* Animación float */
+/*   @keyframes float {
+    0% {
+        box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
+        transform: translateY(0px);
+    }
+    50% {
+        box-shadow: 0 25px 15px 0px rgba(0,0,0,0.2);
+        transform: translateY(-20px);
+    }
+    100% {
+        box-shadow: 0 5px 15px 0px rgba(0,0,0,0.6);
+        transform: translateY(0px);
+    }
+}*/
+
+
+
+  /* Estilos para los cuadros en la pirámide */
+
+  .cuadro {
+      width: 85px;
+      text-align: center;
+      animation-duration: 10s; /* Ajusta la duración de la animación para hacerla más lenta */
+      animation-iteration-count: infinite; /* Repetición infinita */
+      animation-timing-function: ease-in-out; /* Función de temporización */
+      float: left; /* Hace que los cuadros floten a la izquierda */
+      margin: 0 15px 10px 0; /* Ajusta el margen entre los cuadros */
+  }
+  
+  /* Aplicar diferentes animaciones a los cuadros */
+  .cuadro:nth-child(odd) {
+      animation-name: float-up; /* Aplicar la animación de flotar hacia arriba a los cuadros impares */
+  }
+  
+  .cuadro:nth-child(2n) {
+      animation-name: float-down; /* Aplicar la animación de flotar hacia abajo a los cuadros pares */
+  }
+  
+  .cuadro:nth-child(3n) {
+      animation-name: float-right; /* Aplicar la animación de flotar hacia la derecha a los cuadros cada tercer elemento */
+  }
+
+
+
+/* Estilos para el título */
+.title {
+  display: inline-block; /* Para que el contenedor se ajuste al contenido */
+  padding: 10px 20px; /* Espacio alrededor del texto */
+  border-radius: 50px; /* Bordes redondeados */
+}
+
+.title h1 {
+  font-size: 2.5rem;
+  font-weight: 800; /* Hacer la fuente más gruesa */
+  font-family: 'Arial', sans-serif;
+  color: #fff; /* Texto blanco */
+  text-decoration: underline solid #000; /* Subrayado en negro */
+}
+
+
+
+/* Estilos para la ventana amarilla */
+.ventana-amarilla {
+  background: url('https://i.blogs.es/f6d16b/dragon-ball-super-black-freezer-perderia-contra-este-guerrero-segun-el-anime-no-es-goku-ni-vegeta/450_1000.jpeg') no-repeat center center;
+  background-size: cover; /* Asegura que la imagen cubra completamente el fondo */
+  padding: 20px;
+  position: absolute; /* Cambia a posición absoluta */
+  top: 100px; /* Ajusta la distancia desde la parte superior */
+  right: 1530px; /* Ajusta la distancia desde el borde derecho */
+  width: 300px; /* Ajusta el ancho de la ventana */
+  height: 300px; /* Ajusta la altura de la ventana */
+  border-radius: 50%; /* Hace la ventana circular */
+  box-shadow: 0 0 10px hsl(0, 0%, 89%);
+  display: flex; /* Añade flexbox para alinear el contenido */
+  flex-direction: column; /* Alinea el contenido en columna */
+  justify-content: flex-end; /* Alinea el contenido al final (parte inferior) */
+  
+}
+
+
+
+/* Estilos para la ventana amarilla */
+.nick {
+  padding: 20px;
+  position: absolute; /* Cambia a posición absoluta */
+  top: 400px; /* Ajusta la distancia desde la parte superior */
+  right: 1530px; /* Ajusta la distancia desde el borde derecho */
+  width: 300px; /* Ajusta el ancho de la ventana */
+ 
+  
+}
+
+
+/* Estilos para la ventana amarilla */
+.ventana-amarilla2 {
+  background-color: rgb(247, 243, 10); /* Fondo negro semitransparente para mejorar la legibilidad */
+  background-size: 40%; /* Reduce el tamaño de la imagen de fondo al 70% */
+  padding: 20px;
+  position: absolute; /* Cambia a posición absoluta */
+  top: 360px; /* Ajusta la distancia desde la parte superior */
+  right: 70px; /* Ajusta la distancia desde el borde derecho */
+  width: 470px; /* Ajusta el ancho de la ventana */
+  border-radius: 5px; /* Hace los bordes redondeados */
+  font-family: 'Press Start 2P', cursive; /* Fuente de estilo de videojuego */
+  height: 250px; /* Ajusta la altura de la ventana */
+}
+
+/* Estilos para el campo de correo electrónico */
+.ventana-amarilla2 input[type="email"] {
+  width: 50%; /* O el ancho que desees */
+  height: 0px; /* Ajusta la altura de la ventana */
+  padding: 10px; /* Ajusta el espaciado interior */
+  border: 1px solid #ccc; /* Borde gris */
+  border-radius: 5px; /* Bordes redondeados */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Efectos de transición */
+  
+}
+
+/* Estilos para el botón "Enviar" */
+.ventana-amarilla2 input[type="submit"] {
+  padding: 10px 20px; /* Ajusta el espaciado interior */
+  border: none; /* Sin borde */
+  background-color: #b004f5; /* Color de fondo */
+  color: #0e0e0e; /* Color de texto */
+  border-radius: 5px; /* Bordes redondeados */
+  cursor: pointer; /* Cursor apuntador */
+  transition: background-color 0.3s ease-in-out; /* Efecto de transición */
+}
+
+/* Cambio de estilos al pasar el mouse sobre el botón "Enviar" */
+.ventana-amarilla2 input[type="submit"]:hover {
+  background-color: #00ffff; /* Color de fondo al pasar el mouse */
+}
+
+/* Cambio de estilos al enfocar el campo de correo electrónico */
+.ventana-amarilla2 input[type="email"]:focus {
+  border-color: #007bff; /* Color del borde al enfocar */
+  outline: none; /* Sin contorno */
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.4); /* Sombra al enfocar */
+}
+
+
+/* Estilos para la ventana amarilla */
+.ventana-amarilla3 {
+  background-color: black;
+  background-size: 40%; /* Reduce el tamaño de la imagen de fondo al 70% */
+  padding: 20px;
+  position: absolute; /* Cambia a posición absoluta */
+  top: 440px; /* Ajusta la distancia desde la parte superior */
+  right: 1490px; /* Ajusta la distancia desde el borde derecho */
+  width: 355px; /* Ajusta el ancho de la ventana */
+  height: 100px; /* Ajusta la altura de la ventana */
+  border-radius: 0px; /* Hace los bordes redondeados */
+  box-shadow: 0 0 10px hsl(0, 0%, 89%);
+  display: flex; /* Añade flexbox para alinear el contenido */
+  flex-direction: column; /* Alinea el contenido en columna */
+  justify-content: flex-end; /* Alinea el contenido al final (parte inferior) */
+  font-family: 'Press Start 2P', cursive; /* Fuente de estilo de videojuego */
+}
+
+
+
+
+
+
+.verde {
+  color: green;
+  font-size: 13px; /* Ajusta el tamaño de la fuente */
+}
+
+
+.blanco {
+  color: rgb(255, 255, 255);
+  font-size: 10px; /* Ajusta el tamaño de la fuente */
+}
+
+
+
+@keyframes floatAnimation {
+  0% {
+    transform: translateY(0px); /* Posición original */
+  }
+  50% {
+    transform: translateY(-2px); /* Desplazamiento hacia arriba */
+  }
+  100% {
+    transform: translateY(1px); /* Volver a la posición original */
+  }
+    0% {
+      transform: translateX(-1px); /* Movimiento hacia la izquierda */
+    }
+    50% {
+      transform: translateX(1px); /* Movimiento hacia la derecha */
+    }
+    100% {
+      transform: translateX(-1px); /* Volver a la posición original */
+    }
+  
+  
+}
+
+
+
+
+.ring2 {
+  position: relative;
+  width: 10px; /* Reducir el tamaño del contenedor de los círculos */
+  height: 100Px; /* Reducir el tamaño del contenedor de los círculos */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: -220px; /* Ajusta la posición vertical desde la parte superior */
+  left: -10%; /* Centra horizontalmente */
+  right: 50px; /* Ajusta la posición horizontal desde el borde derecho */
+}
+
+.ring2 i {
+  position: absolute;
+  inset: 0;
+  transition: 0.5s;
+  width: 350px; /* Reducir el tamaño de los círculos */
+  height: 350px; /* Reducir el tamaño de los círculos */
+}
+
+.ring2 i:nth-child(1) {
+  border: 7px solid #fcfa7b;
+  border-radius: 38% 62% 63% 57% / 41% 44% 56% 59%;
+  animation: animate 6s linear infinite;
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+.ring2 i:nth-child(2) {
+  border: 6px solid #cafcf3;
+  border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+  animation: animate 4s linear infinite;
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+
+
+.ring2 i:nth-child(4) {
+  border: 6px solid #7ffcfc;
+  border-radius: 41% 44% 56% 90%/38% 62% 63% 37%;
+  animation: animate2 10s linear infinite;
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+
+.ring2 i:nth-child(5) {
+  border: 6px solid #00f4fc;
+  border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+  animation: animate2 10s linear infinite;
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+
+.ring2 i:nth-child(6) {
+  border: 4px solid #ffffff;
+  border-radius: 50% 40% 50% 59%/38% 62% 63% 37%;
+  animation: animate2 10s linear infinite;
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+
+
+
+.ring2:hover i {
+  border: 6px solid var(--clr);
+  filter: drop-shadow(0 0 20px var(--clr));
+}
+
+@keyframes animate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes animate2 {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+
+
+
+.text-effect-wrapper,
+.text {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+
+.text-effect-wrapper {
+  /* Can be anything light-colored */
+  --spotlight-color: white;
+
+  overflow: hidden;
+  position: relative;
+
+  /* Shimmer animation */
+  &::before {
+    animation: shimmer 5s infinite linear;
+    background: 
+      radial-gradient(circle, var(--spotlight-color), transparent 25%) 0 0 / 25% 25%,
+      radial-gradient(circle, var(--spotlight-color), black 25%) 50% 50% / 12.5% 12.5%;
+    inset-block-start: -100%;
+    inset-inline-start: -100%;
+    mix-blend-mode: color-dodge;
+    z-index: 3;
+  }
+
+  /* Extra filter to boost colors and contrast */
+  &::after {
+    backdrop-filter: blur(1px) brightness(90%) contrast(150%);
+    z-index: 4;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translate3d(50%, 50%, 0);
+  }
+}
+
+.text {
+  /* Mask colors */
+  /* Should be black and white */
+  --background-color: black;
+  --text-color: white;
+
+  /* Text color */
+  /* Can be anything */
+  --color-1: rgb(255, 0, 212);
+  --color-2: rgb(102, 255, 0);
+
+  /* Fuzzy white outline text */
+  color: transparent;
+  text-shadow: 
+    0 0 0.02em var(--background-color), 
+    0 0 0.02em var(--text-color),
+    0 0 0.02em var(--text-color), 
+    0 0 0.02em var(--text-color);
+
+  /* Improve contrast of outline */
+  &::before {
+    backdrop-filter: blur(0.013em) brightness(400%);
+    z-index: 1;
+  }
+
+  /* Add text color */
+  &::after {
+    background: linear-gradient(45deg, var(--color-1), var(--color-2));
+    mix-blend-mode: multiply;
+    z-index: 2;
+  }
+  
+  /* Aumenta el tamaño de la fuente */
+  font-size: 24px; /* Por ejemplo, aquí se establece el tamaño de fuente en 24px */
+}
+
+
+
+.text-effect-wrapper .text {
+  font-size: 105px; /* Puedes ajustar este valor según lo necesites */
+  align-items: center; /* Alinea el logo y el texto verticalmente al centro */
+}
+
+
+
+
+.text-effect-wrapper {
+  display: flex;
+  align-items: center; /* Alinea el logo y el texto verticalmente al centro */
+}
+
+
+
+
+
+ 
+.container {
+  width: 100vw; /* Ancho del contenedor para toda la ventana */
+  height: 100px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #000; /* Fondo negro */
+  max-width: 2000px; /* Establece el ancho máximo del contenedor */
+  margin: 0 auto; /* Centra horizontalmente el contenedor */
+  overflow: hidden;
+  position: relative;
+}
+
+
+#dynamic-container {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+#dynamic-container2 {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+
+.boton-circulo {
+  border: none;
+  background: none;
+  cursor: pointer;
+
+}
+
+.boton-circulo img {
+  border-radius: 5%;
+  width: 100px;
+  height: 70px;
+}
+
+
+
+
+
+
+
+
+
+.frame {
+  width: 0%;
+  text-align: center;
+}
+button {
+  margin: 0px;
+}
+.custom-btn {
+  width: 300px;
+  height: 80px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 10px 25px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+   box-shadow:inset 2px 2px 2px 0px rgba(255,255,255,.5),
+   7px 7px 20px 0px rgba(0,0,0,.1),
+   4px 4px 5px 0px rgba(0,0,0,.1);
+  outline: none;
+}
+
+
+/* 11 */
+.btn-11 {
+  border: none;
+  background: rgba(214, 2, 150, 0.836);
+    background: linear-gradient(0deg, rgb(1, 121, 7) 0%, rgb(1, 104, 10) 100%);
+    color: #fff;
+    overflow: hidden;
+    position: absolute; /* Asegúrate de que la posición sea 'absolute' o 'relative' según el caso */
+    left: 4%; /* Desplazar horizontalmente a la mitad de la pantalla */
+    top: 590px;
+    font-family: 'Press Start 2P', cursive; /* Fuente de estilo de videojuego */
+}
+
+.btn-11:hover {
+    text-decoration: none;
+    color: #fff;
+}
+.btn-11:before {
+    position: absolute;
+    content: '';
+    display: inline-block;
+    top: -180px;
+    left: 0;
+    width: 30px;
+    height: 100%;
+    background-color: #fff;
+    animation: shiny-btn1 3s ease-in-out infinite;
+}
+.btn-11:hover{
+  opacity: .7;
+}
+.btn-11:active{
+  box-shadow:  4px 4px 6px 0 rgba(255,255,255,.3),
+              -4px -4px 6px 0 rgba(116, 125, 136, .2), 
+    inset -4px -4px 6px 0 rgba(255,255,255,.2),
+    inset 4px 4px 6px 0 rgba(0, 0, 0, .2);
+}
+
+
+
+
+/* 12 */
+.btn-12 {
+  border: none;
+  background: rgba(214, 2, 150, 0.836);
+    background: linear-gradient(0deg, rgb(192, 5, 167) 0%, rgb(109, 0, 100) 100%);
+    color: #ffffff;
+    overflow: hidden;
+    position: absolute; /* Asegúrate de que la posición sea 'absolute' o 'relative' según el caso */
+    left: 4%; /* Desplazar horizontalmente a la mitad de la pantalla */
+    top: 680px;
+    font-family: 'Press Start 2P', cursive; /* Fuente de estilo de videojuego */
+}
+.btn-12:hover {
+    text-decoration: none;
+    color: #fff;
+}
+.btn-12:before {
+    position: absolute;
+    content: '';
+    display: inline-block;
+    top: -180px;
+    left: 0;
+    width: 30px;
+    height: 100%;
+    background-color: #fff;
+    animation: shiny-btn1 3s ease-in-out infinite;
+}
+.btn-12:hover{
+  opacity: .7;
+}
+.btn-12:active{
+  box-shadow:  4px 4px 6px 0 rgba(255,255,255,.3),
+              -4px -4px 6px 0 rgba(116, 125, 136, .2), 
+    inset -4px -4px 6px 0 rgba(255,255,255,.2),
+    inset 4px 4px 6px 0 rgba(0, 0, 0, .2);
+}
+
+
+@-webkit-keyframes shiny-btn1 {
+    0% { -webkit-transform: scale(0) rotate(45deg); opacity: 0; }
+    80% { -webkit-transform: scale(0) rotate(45deg); opacity: 0.5; }
+    81% { -webkit-transform: scale(4) rotate(45deg); opacity: 1; }
+    100% { -webkit-transform: scale(50) rotate(45deg); opacity: 0; }
+}
+
+
+
+
+
+.gallery {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  width: 130px;
+  aspect-ratio: 1;
+  background: silver;
+  transform: rotate(45deg);
+  border-radius: 50%; /* Hacer el contenedor circular */
+}
+.gallery .image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 4px solid white;
+  box-sizing: border-box;
+  transition: 1s ease;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: calc(var(--total) - var(--i));
+  border-radius: 10%; /* Hacer las imágenes circulares */
+  overflow: hidden;
+}
+.gallery .image img {
+  --rotate: rotate(-45deg);
+  transform: var(--rotate) scale(0.3); /* Ajusta la escala si es necesario */
+  transition: .3s ease;
+}
+.gallery .image:nth-of-type(odd) {
+  --hovermove: -100px, 100px;
+  --translate: calc((var(--i) - 1) * -70px), calc((var(--i) - 1) * 70px);
+  --tZ: calc((var(--i) - 1) * -350px);
+  animation: deploy 1.5s ease forwards;
+} 
+.gallery .image:nth-of-type(even) {
+  --hovermove: 100px, -100px;
+  --translate: calc(var(--i) * 70px), calc(var(--i) * -70px);
+  --tZ: calc(var(--i) * -350px);
+  animation: deploy 1.5s ease forwards;
+}
+.gallery .image:hover img,
+.gallery .image.only-hover img {
+  transform: var(--rotate) scale(0.4);
+}
+.gallery .image.only-hover{
+  animation: clickAnimation 1s ease;
+  z-index: 9;
+}
+.gallery.hidden-gallery .image {
+  animation: close 1.5s ease forwards;
+}
+@keyframes deploy {
+  from {
+    transform: translate(0px, 0px) translateZ(0px);
+  }
+  to {
+    transform: translate(var(--translate)) translateZ(var(--tZ));
+  }
+}
+@keyframes close {
+  from {
+    transform: translate(var(--translate)) translateZ(var(--tZ));
+  }
+  to {
+    transform: translate(0px, 0px) translateZ(0px);
+  }
+}
+@keyframes clickAnimation {
+  0% {
+    transform: translate(var(--translate)) translateZ(var(--tZ));
+  }
+  20% {
+    transform: translate(var(--hovermove)) translateZ(0px);
+  }
+  100% {
+    transform: translate(calc(var(--i) * 0px), calc(var(--i) * 0px));
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
